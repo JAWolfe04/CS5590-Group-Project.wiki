@@ -41,7 +41,7 @@ Twitter Analysis of Streaming Data
 Perform an analysis of streaming twitter data. Data will be collected using hadoop and transferred to Hive using Sqoop for filtering. Data will be filtered to remove entries such as deleted tweets and refine tweets to remove retweets, replies and some languages. After the data has been filtered, it will be processed using Spark and GraphX to perform geotagging, bot detection, sentiment analysis and hashtag word relationships.
 
 
-# Twitter Analysis on with Hive and Map-Reduce Frameworks 
+# Twitter Analysis with Hive and Map-Reduce Frameworks 
 
 ## Dataset
 
