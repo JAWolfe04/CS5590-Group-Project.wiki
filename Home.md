@@ -17,7 +17,7 @@ Twitter Analysis of Streaming Data
         <td>ma96f@mail.umkc.edu</td>
         <td>acikgozmehmet</td>
         <td>1</td>
-        <td></td>
+        <td>MapReduce Framework</td>
     </tr>
     <tr>
         <td>Attaluri, Lalith Chandra</td>
