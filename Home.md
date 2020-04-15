@@ -31,7 +31,7 @@ Twitter Analysis of Streaming Data
         <td>pkt59@mail.umkc.edu</td>
         <td>pranithakarumanchi99</td>
         <td>7</td>
-        <td></td>
+        <td>Visualization using tableau and hive queries</td>
     </tr>
     <tr>
         <td>Wolfe, Jonathan Andrew</td>
