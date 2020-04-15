@@ -46,11 +46,10 @@ Twitter Analysis of Streaming Data
 Perform an analysis of streaming twitter data. Data will be collected using hadoop and transferred to Hive using Sqoop for filtering. Data will be filtered to remove entries such as deleted tweets and refine tweets to remove retweets, replies and some languages. After the data has been filtered, it will be processed using Spark and GraphX to perform geotagging, bot detection, sentiment analysis and hashtag word relationships.
 
 
-# Increment 1
-### Twitter Analysis with Hive and Map-Reduce Frameworks 
+# Increment 1 - Twitter Analysis with Hive and Map-Reduce Frameworks
 
 ## Dataset
-[Dataset]()
+[Dataset](https://github.com/JAWolfe04/CS5590-Group-Project/tree/master/Project%20Input%20Tweets)  
 Twitter makes public Tweets and replies available to developers, and allow developers to post Tweets via API. Developers can access Tweets by searching for specific keywords, or requesting a sample of Tweets from specific accounts. These endpoints can easily be used by people to identify, understand and counter misinformation around public health initiatives.
 
 We collected tweets on the topic “coronavirus” and saved them to files to perform further analysis with Hive and Map-Reduce Framework. 
@@ -124,53 +123,10 @@ In order to check the result, we created another java application. We realized t
 
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/CrossValidation.png)
 
-## Project Management
-<table>
-    <tr>
-        <th>Student</th>
-        <th>Email</th>
-        <th>Github ID</th>
-        <th>Class ID</th>
-        <th>Contribution</th>
-    </tr>
-    <tr>
-        <td>Acikgoz, Mehmet</td>
-        <td>ma96f@mail.umkc.edu</td>
-        <td>acikgozmehmet</td>
-        <td>1</td>
-        <td></td> 
-    </tr>
-    <tr>
-        <td>Attaluri, Lalith Chandra</td>
-        <td>la4kf@mail.umkc.edu</td>
-        <td>LalithChandraAttaluri</td>
-        <td>4</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td>Karumanchi, Pranitha Saroj</td>
-        <td>pkt59@mail.umkc.edu</td>
-        <td>pranithakarumanchi99</td>
-        <td>7</td>
-        <td></td>
-    </tr>
-    <tr>
-        <td>Wolfe, Jonathan Andrew</td>
-        <td>jawhf4@mail.umkc.edu</td>
-        <td>JAWolfe04</td>
-        <td>17</td>
-        <td></td>
-    </tr>
-</table>
+## Rerefences
 
-**Rerefences**
-
-https://help.twitter.com/en/rules-and-policies/twitter-api
-
-https://developer.twitter.com/en/docs/tweets/data-dictionary/overview/user-object
-
-https://github.com/stleary/JSON-java
-
-https://stackoverflow.com/questions/26659753/processing-json-using-java-mapreduce
-
-https://anirudhbhatnagar.com/2013/05/08/using-map-reduce-to-find-the-twitter-trends/amp/
+1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
+2. [User object - Twitter Developers](https://developer.twitter.com/en/docs/tweets/data-dictionary/overview/user-object)
+3. [JSON-java](https://github.com/stleary/JSON-java)
+4. [Processing JSON using java Mapreduce](https://stackoverflow.com/questions/26659753/processing-json-using-java-mapreduce)
+5. [Using Map Reduce to find the twitter trends](https://anirudhbhatnagar.com/2013/05/08/using-map-reduce-to-find-the-twitter-trends/amp/)
