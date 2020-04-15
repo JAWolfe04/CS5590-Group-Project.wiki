@@ -123,6 +123,29 @@ In order to check the result, we created another java application. We realized t
 
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/CrossValidation.png)
 
+# Sentiment Analysis of Tweets in Hive:
+Here we are intended to perform Sentiment Analysis on tweets which we have extracted from Twitter using hive. 
+
+As the tweets extracted from twitter are in JSON format the biggest challenge we face here is to load the JSON data into Hive. To acheive this purpose we will utilise Hive JSON SerDe. We have to download hive-hcatalog-core-1.1.0-cdh5.8.0.jar.
+
+Here is the URL to download the jar.
+https://repository.cloudera.com/cloudera/cloudera-repos/org/apache/hive/hcatalog/hive-hcatalog-core/1.1.0-cdh5.8.0
+
+Once the jar is downloaded we have to extract the jar and add the jar to Hive usig the below command.
+
+`ADD JAR hive-hcatalog-core-1.1.0-cdh5.8.0`
+
+## Step 1:
+Once we add jar to Hive we will create a table to store the tweets in Hive. Also in order to store the data into Hive initially we have to add our extracted_tweets.json file into HDFS under the directory '/user/twitter1'.
+
+## Step 2:
+To perform sentiment analysis we just require Tweet ID and text in the tweet.  Hence we will create two columns in our table that will store Tweet ID and Tweet text. Please find the below query with which we will create our required table.
+
+`create external table extracted_tweets(id BIGINT,full_text STRING) ROW FORMAT SERDE 'org.apache.hive.hcatalog.data.JsonSerDe' LOCATION '/user/twitter1';`
+
+Please find the description of the table in the below screenshot.
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/1.PNG)
 ## Rerefences
 
 1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
