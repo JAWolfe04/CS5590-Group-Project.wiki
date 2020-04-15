@@ -146,6 +146,16 @@ To perform sentiment analysis we just require Tweet ID and text in the tweet.  H
 Please find the description of the table in the below screenshot.
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/1.PNG)
+
+## Step 3:
+The next step is to split the words in full_text column. This can be acheived by using an User Defined Function called split(). split() function will split the tweets text into words based on the delimeter we specify and returns the array of words. Here we will use space as delimeter. We will create a new table to store the array of words and tweet ID. Please find the below query with which we will create our required table.
+
+`create table words_array as select id as id,split(text,' ') as array_words from extracted_tweets;`
+
+Please find the output in the below screenshot.
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/2.PNG)
+
 ## References
 
 1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
