@@ -198,7 +198,9 @@ By sortng the tweets based on their rating we can bring the positive tweets on t
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/6.PNG)
 ## References
-
+# **Visualization:**
+Tableau is a Data Visualisation tool that we are going to use for this project. It helps create interactive graphs and charts in the form of dashboards and worksheets to gain more insight. 
+We will link Tableau to the data source to get started working with Tableau. Tableau is compatible with a great many sources of data.The data sources supported by Tableau appear. Excel, text file, relational database or even on server are some widely used sources of data. You can also connect to a cloud storage provider such as Google Analytics, Amazon Redshift, etc. Tableau Desktop's launch screen highlights available data sources that you can also connect to. It is also based on the Tableau version because it provides more possibilities in the paid version. 
 1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
 2. [User object - Twitter Developers](https://developer.twitter.com/en/docs/tweets/data-dictionary/overview/user-object)
 3. [JSON-java](https://github.com/stleary/JSON-java)
