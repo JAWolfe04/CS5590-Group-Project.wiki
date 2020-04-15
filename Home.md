@@ -156,6 +156,32 @@ Please find the output in the below screenshot.
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/2.PNG)
 
+## Step 4:
+The next step is to make each word in the array as new row. To acheive this purpose we will use an User defined table generating function explode(). This function each element in an array and creates a new row. Please find the below query which will generate the required table.
+
+`create table each_word as select id as id,word_row from words_array LATERAL VIEW explode(array_words) w as word_row;`
+
+Please find the output in the below screenshot.
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/3.PNG)
+
+## Step 5:
+In order to perform sentiment analysis we need a reference table that contains dictionary words rated based on their meaning. To serve this purpose we will download AFINN dictonary that comprises of 2500 words that are rated on the band of +5 to -5 based on their meaning. We will download the dictionary from the below URL.
+
+http://www2.imm.dtu.dk/pubdb/views/publication_details.php?id=6010.
+
+Once we dowload the AFINN dictionary we have to create a table and push the data into the table to make our reference for sentiment analysis. Please find the below query that creates our required table.
+
+`create table afinn_dictionary(word string,word_rating int) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t';`
+
+Once the table is created we have to laod data into the table using the below query.
+
+`load data local inpath '/home/Cloudera/Downloads/AFINN.txt' into afinn_dictionary;`
+
+Please find the screenshot that shows the description of the afinn_dictionary.
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/4.PNG)
+
 ## References
 
 1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
