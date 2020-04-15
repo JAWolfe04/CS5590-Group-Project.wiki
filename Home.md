@@ -38,7 +38,7 @@ Twitter Analysis of Streaming Data
         <td>jawhf4@mail.umkc.edu</td>
         <td>JAWolfe04</td>
         <td>17</td>
-        <td></td>
+        <td>Loading json data into Hive</td>
     </tr>
 </table>
 
@@ -146,7 +146,7 @@ To perform sentiment analysis we just require Tweet ID and text in the tweet.  H
 Please find the description of the table in the below screenshot.
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/1.PNG)
-## Rerefences
+## References
 
 1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
 2. [User object - Twitter Developers](https://developer.twitter.com/en/docs/tweets/data-dictionary/overview/user-object)
