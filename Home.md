@@ -38,7 +38,7 @@ Twitter Analysis of Streaming Data
         <td>jawhf4@mail.umkc.edu</td>
         <td>JAWolfe04</td>
         <td>17</td>
-        <td>Loading json data into Hive</td>
+        <td>Loading json data into Hive, Collected data</td>
     </tr>
 </table>
 
