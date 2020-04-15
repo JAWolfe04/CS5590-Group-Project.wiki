@@ -123,6 +123,7 @@ In order to check the result, we created another java application. We realized t
 
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/CrossValidation.png)
 
+
 **Rerefences**
 
 https://help.twitter.com/en/rules-and-policies/twitter-api
