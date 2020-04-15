@@ -182,6 +182,21 @@ Please find the screenshot that shows the description of the afinn_dictionary.
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/4.PNG)
 
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/5.PNG)
+
+## Step 6:
+The next is to join the afinn_dictionary table and each_word table so that words in each_word table is assigned rating based on the word rating in afinn_dictionary table. Please find the query which will serve the purpose.
+
+`create table join_words as select each_word.id,each_word.word_row,dictionary.word_rating from each_word LEFT OUTER JOIN afinn_dictionary ON(each_word.word_row =dictionary.word);`
+
+## Step 7:
+Once we perform the rating to the words in tweet's text then we have to calaculate the rationg for each tweet. For this we can calaculate the average of ratings to all the words which belong to one single tweet ID so that we can get the rating of each tweet. Please find the below query that serves our purpose.
+
+`select id,AVG(word_rating) as tweet_rating from join_words GROUP BY join_words.id order by tweet_rating DESC;`
+
+By sortng the tweets based on their rating we can bring the positive tweets on to the top. Please find the below screenshot that shows the output of our sentiment analysis.
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Documentation/Sentiment_Analysis_Hive/6.PNG)
 ## References
 
 1. [About Twitter’s APIs](https://help.twitter.com/en/rules-and-policies/twitter-api)
