@@ -22,7 +22,5 @@
         <td>pranithakarumanchi99</td>
         <td>7</td>
         <td></td>
-
     </tr>
-
 </table>
