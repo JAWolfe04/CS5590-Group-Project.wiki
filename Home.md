@@ -265,6 +265,7 @@ We note that the first three rows of data looks a bit different and is not in th
 5. [Using Map Reduce to find the twitter trends](https://anirudhbhatnagar.com/2013/05/08/using-map-reduce-to-find-the-twitter-trends/amp/)
 
 # Increment 2
-At this point, the project was divided into a part A and Part B, each containing 2 members of the team. This report is part A.  
-[Part B Link]()  
-
+  
+## Part A
+ 
+## Part B
