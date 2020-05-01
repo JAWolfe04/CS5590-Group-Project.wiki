@@ -1,29 +1,51 @@
-# Part A
-# Twitter Data Analysis-Visualization & Classification (?)
-## Increment-2
-**Team 1a: (Mehmet, Jonathan)**
-# Introduction
+# Part A - Analysis of Coronavirus Tweets and Political Tweet Traits
+## Team Details - Team 1A
+<table>
+    <tr>
+        <th>Student</th>
+        <th>Email</th>
+        <th>Github ID</th>
+        <th>Class ID</th>
+    </tr>
+    <tr>
+        <td>Acikgoz, Mehmet</td>
+        <td>ma96f@mail.umkc.edu</td>
+        <td>acikgozmehmet</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>Wolfe, Jonathan Andrew</td>
+        <td>jawhf4@mail.umkc.edu</td>
+        <td>JAWolfe04</td>
+        <td>17</td>
+    </tr>
+</table>
 
-The advances in science and technology have made the modern lifestyle more interactive with people through social media such as twitter. With the advances in technology, people started to be more active in Twitter by sharing their ideas, criticism, support. It has become a new way for people to communicate among themselves in addition to actual use cases in business, marketing, and education etc.
+## Introduction
+
+The advances in science and technology have made the modern lifestyle more interactive with people through social media such as Twitter. With the advances in technology, people started to be more active in Twitter by sharing their ideas, criticism, support. It has become a new way for people to communicate among themselves in addition to actual use cases in business, marketing, and education etc.
 
 Besides this personal use of Twitter, it also provides valuable information about the global threats such as COVID19 pandemic. We believe that Twitter messages provide instant pictures of threat that will shed light to unseen part of the pandemic. 
 
-# Background
+## Background
+Twitter has been analyzed countless times involving numerous types of statistical interpretations. We have decided to look at the features of tweets with #Coronavirus in English and implement various queries on this dataset. In addition, we will extend past works analyzing political tweets and learn how features of tweets relate to its likelihood of being political([1](https://www.people-press.org/2019/10/23/national-politics-on-twitter-small-share-of-u-s-adults-produce-majority-of-tweets/),[2](https://knightfoundation.org/articles/polarization-in-the-twittersphere-what-86-million-tweets-reveal-about-the-political-makeup-of-american-twitter-users-and-how-they-engage-with-news/)).
+
 The work presented in this document is an extension of the previous work (Increment-1). The previous work included analysis of data set, implementing Map-Reduce to get some insight of the data and sentiment analysis in Hive.
 
-With the work in Phase 2, some extra analysis are performed in SparkSQL and visualized by cutting edge technologies available. With the in-depth analysis of data set, a classification model is going to be built by finding the correlation between some fields in schema of data set. 
-# Model
- The flow of the model starts with creation of Twitter Developer account to stream the Twitter data. The Twitter data is collected with the Twitter4j library by filtering "English" language to have a unique language in the data. This approach saves valuable time in cleaning the data. Then the data is stored in HDFS file system for further analysis. A set of Map-Reduce algorithm is implemented in order to get the preliminary insight of the data which will be used in the modelling part of the flow.
+With the work in Phase 2, some extra analyses are performed in SparkSQL and visualized by cutting edge technologies available. With the in-depth analysis of data set, a classification model is going to be built by finding the correlation between some fields in the schema of data set. 
 
-![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/flowDiagram.jpg)
+## Model
+ The flow of the model starts with creation of Twitter Developer account to query the Twitter data. The Twitter data is collected with the Twitter4j library by selecting tweets with the #Coronavirus and in the "English" language. This approach saves valuable time in cleaning the data. Then the data is stored in HDFS file system for further analysis. A set of Map-Reduce algorithm is implemented in order to get the preliminary insight of the data which will be used in the modelling part of the flow.
 
-# Dataset
-o	Detailed description of Dataset
+![Flow Diagram](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/flowDiagram.jpg)
+
+## Dataset
+* Detailed description of Dataset
 
 The data set used in this project is collected on between 2.30-6.51 UTC on March 13 and March 14. The data set contains almost 200.000 tweets.  
   
-o	Detail design of Features with diagram
-#	Analysis of data
+* Detail design of Features with diagram
+## Analysis of data
 As we all know, Hadoop and the MapReduce frameworks have been around for a long time now in big data analytics. But these frameworks require a lot of read-write operations on a hard disk which makes it very expensive in terms of time and speed. 
 
 Apache Spark is the most effective data processing framework in enterprises today. It’s true that the cost of Spark is high as it requires a lot of RAM for in-memory computation but it’s still a hot favorite among Data Scientists and Big Data Engineers.
@@ -48,7 +70,7 @@ We used the following queries in SparkSQL in order to better understand the data
     tweetsDF = spark.read.json("all.txt", multiLine=False)
     tweetsDF.createOrReplaceTempView("table")
 
-### 1. Top 10 Countries where Twitter messages are tweeted.
+#### 1. Top 10 Countries where Twitter messages are tweeted.
 The countries which Tweets are coming from is important because, it shows the countries which are struggling with the COVID19 pandemic. It also provides information people's feelings about the pandemic. When we analyze the data USA being the first country; India, Australia and Great Britain are the next countries. 
 
 
@@ -69,7 +91,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/country.png)
 
-### 2. Tweets Distribution in USA 
+#### 2. Tweets Distribution in USA 
 
 
     tweets_from_USA = spark.sql("SELECT user.location, COUNT(*) AS count FROM table WHERE user.location LIKE '%USA%' GROUP BY user.location ORDER BY count DESC")
@@ -85,7 +107,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/Tweets_Distribution_in_USA.png)
 
-### 3. Top 10 Tweeters 
+#### 3. Top 10 Tweeters 
 
     tweets_dist_person = spark.sql(Select  user.id_str, COUNT(user.id_str) AS count from table WHERE user.id_str is not null GROUP BY user.id_str ORDER BY count DESC")
     x = tweets_dist_person.toPandas()["id_str"].values.tolist()[:10]
@@ -100,7 +122,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_tweets_most.png)
 
-###  4. Top 10 People Who Have Most Friends
+####  4. Top 10 People Who Have Most Friends
 
     friendsCountDF = spark.sql("select user.screen_name, user.friends_count  AS friendsCount from table where (user.id_str, created_at) in (select user.id_str, max(created_at) as created_at from table group by user.id_str ) ORDER BY friendsCount DESC")
     x = friendsCountDF.toPandas()["screen_name"].values.tolist()[:10]
@@ -116,7 +138,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_with_most_friends.png)
 
-### 5. Hashtags Distribution
+#### 5. Hashtags Distribution
 
     hashtagsDF = spark.sql("SELECT hashtags, COUNT(*) AS count FROM (SELECT explode(entities.hashtags.text) AS hashtags FROM table) WHERE hashtags IS NOT NULL GROUP BY hashtags ORDER BY count DESC")
 
@@ -130,7 +152,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/hashtags_distribution.png)
 
-### 6. Tweet Distribution according to time-Time series
+#### 6. Tweet Distribution according to time-Time series
 
     tweet_distributionDF1 = spark.sql("SELECT SUBSTRING(created_at,12,5) as time_in_hour, COUNT(*) AS count FROM table GROUP BY time_in_hour ORDER BY time_in_hour ")
     from pyspark.sql import functions as F
@@ -151,7 +173,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/tweets_distributionPerMinute.png)
 
-### 7. Top 10 Devices Used in the Tweets
+#### 7. Top 10 Devices Used in the Tweets
 
     df = spark.sql("SELECT source, COUNT(*) AS  total_count FROM table WHERE source IS NOT NULL GROUP BY source ORDER BY total_count DESC")
     first = df.toPandas()["source"].str.index(">") + 1
@@ -173,7 +195,7 @@ The countries which Tweets are coming from is important because, it shows the co
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/devices.png)
 
-### 8. Tweets by Verified & Unverified Users
+#### 8. Tweets by Verified & Unverified Users
     verified_usersDF = spark.sql("SELECT user.verified, COUNT(*) AS count FROM table  GROUP BY user.verified ORDER BY user.verified ASC")
 
     labels = verified_usersDF.toPandas()["verified"].values.tolist()[:2]
@@ -187,7 +209,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/verified_users.png)
 
 
-### Sentiment Analysis
+#### Sentiment Analysis
 
 The AFINN lexicon is perhaps one of the simplest and most popular lexicons that can be used extensively for sentiment analysis. AFINN is basically a list of words rated with an integer value between minus five (negative) and plus five (positive) and zero (neutral). Before we use the python Afinn library for determining sentiment in the tweets, we cleared the special characters, emojis, RT and web sites links and used the cleared text to get the score in sentiment analysis. 
 
@@ -226,7 +248,7 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/SentimentAnalysis.png)
 
 
-o	Data Pre-processing through integration of lectures (at least 4) from module 1 and 2
+### Data Pre-processing through integration of lectures (at least 4) from module 1 and 2
 
 
 
@@ -234,15 +256,10 @@ o	Data Pre-processing through integration of lectures (at least 4) from module 1
 
 
 
-o	Graph model with explanation
-# Implementation
-o	Algorithms / Pseudocode
-o	Explanation of implementation
-# Results
-o	Diagrams for results with detailed explanation
-# Project Management
-o	Implementation status report 
-           Work completed (should be >= 85%): 
+### Graph model with explanation
+## Project Management
+* Implementation status report 
+    * Work completed (should be >= 85%): 
 ### Responsibility (Task, Person)
 **Data collection**  
 1. Analysing Streaming API and Twitter Developer Access - Jonathan (100 %)
