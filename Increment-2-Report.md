@@ -1,6 +1,6 @@
 # Part A
 
-# Part B CONTEXT BASED SENTIMENT ANALYSIS
+# Part B: CONTEXT BASED SENTIMENT ANALYSIS
 <table>
     <tr>
         <th>Student</th>
