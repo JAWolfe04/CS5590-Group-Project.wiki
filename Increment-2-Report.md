@@ -72,7 +72,7 @@ We used the following queries in SparkSQL in order to better understand the data
 #### 1. Top 10 Countries where Twitter messages are tweeted.
 The countries which Tweets are coming from is important because, it shows the countries which are struggling with the COVID19 pandemic. It also provides information people's feelings about the pandemic. When we analyze the data USA being the first country; India, Australia and Great Britain are the next countries. 
 
-
+```scala
     number_of_tweets_from_null_country = sum(spark.sql("SELECT COUNT(*) as count FROM table WHERE place.country_code IS NULL").collect()[0])
     tweets_from_country = spark.sql("SELECT place.country_code, COUNT(*) AS count FROM table WHERE place.country_code IS NOT NULL GROUP BY place.country_code ORDER BY count DESC")
 
@@ -87,12 +87,13 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.title("Top 10 Country Codes Available In Tweets")
     plt.ylabel("Countries")
     plt.xlabel("Number of Tweets")
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/country.png)
 
 #### 2. Tweets Distribution in USA 
 This shows where the tweets most often originate in the collected data. The primary source of tweets is California and the second most common is unspecified states. It is worth noting that geographical data only represents 1% of all tweets.
-
+```scala
     tweets_from_USA = spark.sql("SELECT user.location, COUNT(*) AS count FROM table WHERE user.location LIKE '%USA%' GROUP BY user.location ORDER BY count DESC")
     labels = tweets_from_USA.toPandas()["location"].values.tolist()[:10]
     sizes = tweets_from_USA.toPandas()["count"].values.tolist()[:10]
@@ -102,12 +103,13 @@ This shows where the tweets most often originate in the collected data. The prim
     ax1.axis('equal')  # Equal aspect ratio ensures that pie is drawn as a circle.
 
     plt.title("Tweets Distribution in USA")
-
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/Tweets_Distribution_in_USA.png)
 
 #### 3. Top 10 Tweeters 
 The top tweeters are accounts that have tweets that occur most often in the data set. This clearly shows a few account are tweeting much more often and tweet frequently enough for us to believe they are Twitter bots. Sometimes the user name can reveal more about these accounts and some are clearly marked as bots.
+```scala
     tweets_dist_person = spark.sql(Select  user.id_str, COUNT(user.id_str) AS count from table WHERE user.id_str is not null GROUP BY user.id_str ORDER BY count DESC")
     x = tweets_dist_person.toPandas()["id_str"].values.tolist()[:10]
     y = tweets_dist_person.toPandas()["count"].values.tolist()[:10]
@@ -118,11 +120,13 @@ The top tweeters are accounts that have tweets that occur most often in the data
     plt.title("Top 10 Tweeters")
     plt.ylabel("User id")
     plt.xlabel("Number of Tweets")
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_tweets_most.png)
 
 ####  4. Top 10 People Who Have Most Friends
 Friends on Twitter follow each other and generally have more involvement to become friends than a follower.
+```scala
     friendsCountDF = spark.sql("select user.screen_name, user.friends_count  AS friendsCount from table where (user.id_str, created_at) in (select user.id_str, max(created_at) as created_at from table group by user.id_str ) ORDER BY friendsCount DESC")
     x = friendsCountDF.toPandas()["screen_name"].values.tolist()[:10]
     y = friendsCountDF.toPandas()["friendsCount"].values.tolist()[:10]
@@ -134,11 +138,13 @@ Friends on Twitter follow each other and generally have more involvement to beco
     plt.title("Top 10 People Who Have Most Friends")
     plt.ylabel("Screen Name")
     plt.xlabel("Number of Friends")
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_with_most_friends.png)
 
 #### 5. Hashtags Distribution
 Since we collected data around the #Coronavirus, we decided to separate hashtags by case as well to see if there is any interesting patterns.
+```scala
     hashtagsDF = spark.sql("SELECT hashtags, COUNT(*) AS count FROM (SELECT explode(entities.hashtags.text) AS hashtags FROM table) WHERE hashtags IS NOT NULL GROUP BY hashtags ORDER BY count DESC")
 
     labels = hashtagsDF.toPandas()["hashtags"].values.tolist()[:10]
@@ -147,12 +153,13 @@ Since we collected data around the #Coronavirus, we decided to separate hashtags
     ax1.pie(sizes, labels=labels, autopct='%1.1f%%', shadow=False, startangle=90)
     ax1.axis('equal')  # Equal aspect ratio ensures that pie is drawn as a circle.
     plt.title("Hashtags Distribution")
-
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/hashtags_distribution.png)
 
 #### 6. Tweet Distribution according to time-Time series
 This revealed that people tweeted frequently, nearly 1000 tweets per minute about the coronavirus. It is also worth noting that at this point the Dow-Jones stock had dropped nearly 10,000 points, which might have caused more tweets.
+```scala
     tweet_distributionDF1 = spark.sql("SELECT SUBSTRING(created_at,12,5) as time_in_hour, COUNT(*) AS count FROM table GROUP BY time_in_hour ORDER BY time_in_hour ")
     from pyspark.sql import functions as F
     tweet_distributionDF = tweet_distributionDF1.filter(F.col("count") > 2)
@@ -169,11 +176,13 @@ This revealed that people tweeted frequently, nearly 1000 tweets per minute abou
     plt.title("Tweets Distribution By Minute")
     plt.xlabel("Hours (UTC)")
     plt.ylabel("Number of Tweets")
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/tweets_distributionPerMinute.png)
 
 #### 7. Top 10 Devices Used in the Tweets
 This shows that people clearly tweet from their phones and not much from other means.
+```scala
     df = spark.sql("SELECT source, COUNT(*) AS  total_count FROM table WHERE source IS NOT NULL GROUP BY source ORDER BY total_count DESC")
     first = df.toPandas()["source"].str.index(">") + 1
     last = df.toPandas()["source"].str.index("</a>")
@@ -191,11 +200,13 @@ This shows that people clearly tweet from their phones and not much from other m
     plt.ylabel("Device name")
     plt.xlabel("Number of Devices")
     plt.title("Top Devices Used in the Tweets")
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/devices.png)
 
 #### 8. Tweets by Verified & Unverified Users
 Verified users are accounts that have applied for verification and Twitter has deemed worthy to verify. Generally this status is reserved for celebrities, politicians and organizations.
+```scala
     verified_usersDF = spark.sql("SELECT user.verified, COUNT(*) AS count FROM table  GROUP BY user.verified ORDER BY user.verified ASC")
 
     labels = verified_usersDF.toPandas()["verified"].values.tolist()[:2]
@@ -205,6 +216,7 @@ Verified users are accounts that have applied for verification and Twitter has d
     ax1.pie(sizes, explode=explode, labels=labels, autopct='%1.1f%%', shadow=False, startangle=90)
     ax1.axis('equal')  # Equal aspect ratio ensures that pie is drawn as a circle.
     plt.title("Tweets by Verified & Unverified Users")
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/verified_users.png)
 
@@ -213,6 +225,7 @@ Verified users are accounts that have applied for verification and Twitter has d
 
 The AFINN lexicon is perhaps one of the simplest and most popular lexicons that can be used extensively for sentiment analysis. AFINN is basically a list of words rated with an integer value between minus five (negative) and plus five (positive) and zero (neutral). Before we use the python Afinn library for determining sentiment in the tweets, we cleared the special characters, emojis, RT and web sites links and used the cleared text to get the score in sentiment analysis. 
 
+```python
     import re
     from afinn import Afinn
     df = tweetsDF.select("full_text").toPandas()
@@ -244,6 +257,7 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
     ax1.axis('equal')  # Equal aspect ratio ensures that pie is drawn as a circle.
     plt.title("Sentiment Analysis")
     plt.savefig(plots_folder + filename + ".png", dpi=1200)
+```
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/SentimentAnalysis.png)
 
