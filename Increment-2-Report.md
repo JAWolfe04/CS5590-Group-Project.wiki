@@ -221,7 +221,7 @@ Verified users are accounts that have applied for verification and Twitter has d
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/verified_users.png)
 
 
-#### Sentiment Analysis
+### Sentiment Analysis
 
 The AFINN lexicon is perhaps one of the simplest and most popular lexicons that can be used extensively for sentiment analysis. AFINN is basically a list of words rated with an integer value between minus five (negative) and plus five (positive) and zero (neutral). Before we use the python Afinn library for determining sentiment in the tweets, we cleared the special characters, emojis, RT and web sites links and used the cleared text to get the score in sentiment analysis. 
 
