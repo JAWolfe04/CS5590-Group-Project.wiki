@@ -261,16 +261,117 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
 
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/SentimentAnalysis.png)
 
+### Data Pre-processing
+[Map Reduce Code](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterWordCount/src/twitter/wordcount/App.java)  
+[Spark Political Data Code](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterPolitical/political/src/main/java/twitter/political/App.java)  
+[Word Count Result](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterWordCount.txt)  
+[Political Dataset](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/PoliticalData.json)  
 
-### Data Pre-processing through integration of lectures (at least 4) from module 1 and 2
+The first step in generating a data set to use for the development of a model was to develop a list of political terms to determine if a tweet is political. To develop this list, we use Map-Reduce to make a word count and order it by the count so that the most frequent words appear on top.  
+The first part of this program was a traditional Map-Reduce applied to each tweet's full text converted to lower-case and with special characters removed:
+```java
+private final static IntWritable one = new IntWritable(1);
+private Text word = new Text();
+		
+@SuppressWarnings("deprecation")
+@Override
+public void map(Object key, Text value, Context context)
+    throws IOException, InterruptedException {
+    String tweet = value.toString();
+    try {
+        JsonObject jsonObject = new JsonParser().parse(tweet).getAsJsonObject();
+        String text = jsonObject.get("full_text").getAsString();
+        text = text.toLowerCase().replaceAll("[\\,\\.\\|\\(\\)\\:\\'\\?\\-\\!\\;\\#\"\\$\\d]","");
+        if (text != null && text.length() > 0){
+            StringTokenizer tokenizer = new StringTokenizer(text);
+            while (tokenizer.hasMoreTokens()) {
+                word.set(tokenizer.nextToken());
+                context.write(word, one);
+            }
+        }
+    } 
+    catch (JsonSyntaxException e) {
+        Logger.getRootLogger().log(Level.ERROR, tweet);
+        e.printStackTrace();
+    }
+    catch(IllegalStateException e) {
+        e.printStackTrace();
+    }
+}
 
+private IntWritable result = new IntWritable();
+@Override
+public void reduce(Text key, Iterable<IntWritable> values, Context context) 
+    throws IOException, InterruptedException {
+    int sum = 0;
+    for (IntWritable value : values) 
+        sum += value.get();
+    result.set(sum);
+    context.write(key, result);
+}
+```
+The second part of the Map Reduce sorted the word count by the count value:
+```java
+@Override
+public void map(LongWritable key, Text value, Context context) throws IOException, InterruptedException {
+    String[] wordCount = value.toString().split("\\s+");
+    context.write(new LongWritable(Long.parseLong(wordCount[1])), new Text(wordCount[0]));
+}
 
+@Override
+protected void reduce(LongWritable key, Iterable<Text> trends, Context context) throws IOException, InterruptedException {
+    for (Text val : trends) { context.write(new Text(val.toString()), new Text(key.toString())); }
+}
+```
 
+The data was processed to remove null values for select columns and dates were converted to timestamps to make the dates usable by Spark:
+```java
+data = data.filter("retweet_count is not null and user.followers_count is not null and "
+    + "user.friends_count is not null and user.listed_count is not null and id is not null"
+    + " and created_at is not null and user.created_at is not null and user.statuses_count is not null");
+data = data.withColumn("created_at", to_timestamp(data.col("created_at"), "EEE MMM dd HH:mm:ss '+0000' yyyy"));
+data = data.withColumn("user_created_at", to_timestamp(data.col("user.created_at"), "EEE MMM dd HH:mm:ss '+0000' yyyy"));
+```
+Next a column identifying if the tweet is political with a 1 and not political with a 0 was generated from a list of key words after the text had been converted to lower-case and special characters were removed using a user-defined function:
+```java
+sqlContext.udf().register("isPolitical", (UDF1<String, Integer>)(columnValue) -> {
+    String[] triggers = {"trump", "@realdonaldtrump", "president", "government", "administration", 
+        "obama", "@teamtrump", "biden", "govt", "@realdonaldtrump’s", "voted", "donald", "media", 
+        "@teampelosi", "journalists", "vote", "@speakerpelosi", "democrats", "senate", "federal",
+        "bipartisan", "republicans", "campaign", "maddow", "trumps", "legislation", "pres", "pelosi",
+        "democrat", "representatives", "governments", "maralago", "trump’s", "dems", "economy", "@vp",
+        "@reuters", "foreign", "parliamentary", "@whitehouse", "sen", "fauci", "fox", "@billdeblasio",
+        "@gavinnewsom", "conspiracy", "boomer", "department"};
+    if(columnValue != null && !columnValue.isEmpty()) {
+        String testTrigger = columnValue.toLowerCase().replaceAll("[\\,\\.\\|\\(\\)\\:\\'\\?\\-\\!\\;\\#\"\\$\\d]","");
+        for(String trigger : triggers) {
+            if(testTrigger.contains(trigger)) {
+                return 1;
+            }
+        }
+    }
+        	
+    return 0;
+}, DataTypes.IntegerType);
+data = data.withColumn("political",  callUDF("isPolitical", col("full_text")));
+```
+Then the timestamps for the time the tweet was created and the time the user account was created were compared to get the time the account active and divide the amount of status updates for the account by this time to get the average tweets per day, then the selected data was output to a json file:
+```java
+data = data.withColumn("days_since_started", datediff(data.col("created_at"), data.col("user_created_at")));
+data = data.withColumn("tweets_per_day", data.col("user.statuses_count") .divide(data.col("Days_since_started")));
+
+data = data.select("id","political", "tweets_per_day", "retweet_count", "user.followers_count", 
+    "user.friends_count", "user.listed_count");
+data.coalesce(1).write().option("header", "true")
+    .json("C:\\Users\\Jonathan\\Desktop\\Shared Folder\\Political.json");
+```
+
+The resulting dataset creates rows like the following:  
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/dataset_schema.png)
 
-
-
 ### Graph model with explanation
+The graph and model will be created in the final paper.
+
 ## Project Management
 * Implementation status report 
     * Work completed (should be >= 85%): 
@@ -297,7 +398,7 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
 4. Documentation - Mehmet (100 %)
 
 **Data Analysis and Visualization**  
-1. Algorithm Analysis & Design - Mehmet (80 %), Jonathan (20 %)
+1. Algorithm Analysis & Design - Mehmet (95 %), Jonathan (5 %)
 2. Coding - Mehmet (100 %)
 3. Visualization - Mehmet (100 %)
 
@@ -321,7 +422,6 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
 
 # References/Bibliography
 
-https://github.com/JAWolfe04/CS5590-Group-Project/wiki
 https://www.analyticsvidhya.com/blog/2020/02/hands-on-tutorial-spark-sql-analyze-data/
 
 ***
