@@ -76,5 +76,70 @@ If the client observes the data, we apply map and lower it to turn the data into
 
  ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Visualization_Location.PNG)
 
+### Saving and loading the streamed data:
+Using Spark Streaming Background, we gather the tweets every 20 seconds and save them to a local folder with the following options: coalesce=1, which will store the data in a single file; headers = true, store the file with headers. After we have collected enough tweets to train a model, we merge all the csv files using Globalize and load the merged file into the Spark SQL sense, and create external hive tables. We've gathered about 50k tweets. We used TextBlob on this data to predict feelings for each tweet and with this data we are training a machine learning model to predict feelings about the meaning of sports. Below are the csv files that are saved.
 
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Data_csv_files.PNG)
+
+## Model Training:
+To train our ML sentiment model we followed the below procedure
+* Data Processing
+* Initialization of model variables / Data division / Fit and Validation of mode
+### Data Processing:
+* Using the GLOB library we loaded all the files into one single DF.
+* Because tweets are free text, we only tested the percentage of non-alpha tweets that was about 6.9%.
+* We used a feature to clean up the tweets. As we feed the tweets into a model of ML. We need the needless words removed from the tweets. We have implemented the approach using regex.
+* Used the Textblob model in -order to obtain the tweets' polarity scores and allocated a new column in the pandas dataframe
+* Created 2 new columns to obtain the Sentiment score and definition that is described based on the polarity score. If < = 0 we tagged it to the negative feeling and scored it to 0, while if > 0 we tagged it to the positive feeling and scored it to 1
+### Initialization of model variables / Data division / Fit and Validation of mode:
+* We have divided the data into train and test splits using the test train split
+* Initialized the TFIDF vector and performed the fit and transformed the train data in a single step.
+* We have train features and test features separately in various TFIDF variables
+* Logistic Regression, Decision Tree Classification, Random Forest Classification and Gradient initialized
+* Generated a pipeline structure for each model for respective hyperparameters
+* Now we fit the TFIDF train features for each classifier along with the positive and negative sentiment definition
+* Next we predicted the test features of the ML models 
+* All models observed the accuracy.
+* Now we have downloaded the code TFIDF and ML(LR) using the jsonl
+## Sentiment Comparison Model (User Defined Functions):
+3 User Defined Functions have been created to serve the purpose
+* Data Cleaning – Removing junk characters such as smileys, other language characters, etc. that that affect the output of the ML model being trained.
+* TextBlob Prediction – This UDF will take the parameter of tweeting and call the TextBlob feature with the tweet, while the TextBlob will give the tweet a polarity of feel. We defined a threshold of 0 i.e. When polarity is less than 0, the feeling would be 'Negative' then 'Positive.'
+* Model Prediction – We store the trained ML model in a folder using jsonlib after we have trained an ML model. In this UDF we load the model using jsonlib and predict feeling for a tweet and give the feeling back. 
+### Stop Words:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/stop_words.PNG)
+
+### Positive Words:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/positiv_words.PNG)
+
+### Negative words:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/negative_words.PNG)
+
+### Words with more importance:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/important_words.PNG)
+
+### Words with less importance:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/unnecessary_words.PNG)
+
+## Project Management:
+### Lalith Chandra Attaluri(50%):
+* Server Implementation
+* Data Visualisation: Tweets from different sources, Tweets from different counties
+* Data Pre processing & UDF’s creation
+* Building the model
+* Documentation
+### Pranitha Karumanchi(50%):
+* Client Implementation
+* Data Visualisation: Top 10 hash tags & Top 10 URL’s
+* Training and Testing the model
+* Word Cloud Implementation
+### Work to be completed:
+* Predicting the score by training the model with real time tweets
+* Comparing the accuracy and differences between UDF and Custom model.
+**Remaining work percentage (15%)**
 
