@@ -383,8 +383,6 @@ The resulting dataset creates rows like the following:
 The graph and model will be created in the final paper.
 
 ## Project Management
-* Implementation status report 
-    * Work completed (should be >= 85%): 
 ### Responsibility (Task, Person)
 **Data collection**  
 1. Analysing Streaming API and Twitter Developer Access - Jonathan (100 %)
@@ -425,10 +423,10 @@ The graph and model will be created in the final paper.
 ### Work to be completed 
 
 * Description
-    * Spark ML implement on the political data to develop model
+    * Spark ML implementation on the political data to develop model(10-15% work left of the project)
 
 * Responsibility (Task, Person)
-    * Spark ML implement on the political data to develop model (Mameet, Jonathan)
+    * Spark ML implementation on the political data to develop model (Mehmet, Jonathan)
 
 * Issues/Concerns
     * System size is restricted due to our laptops
@@ -436,9 +434,9 @@ The graph and model will be created in the final paper.
 
 # References
 
-https://www.analyticsvidhya.com/blog/2020/02/hands-on-tutorial-spark-sql-analyze-data/
-https://www.people-press.org/2019/10/23/national-politics-on-twitter-small-share-of-u-s-adults-produce-majority-of-tweets/
-https://knightfoundation.org/articles/polarization-in-the-twittersphere-what-86-million-tweets-reveal-about-the-political-makeup-of-american-twitter-users-and-how-they-engage-with-news/
+1. https://www.analyticsvidhya.com/blog/2020/02/hands-on-tutorial-spark-sql-analyze-data/
+2. https://www.people-press.org/2019/10/23/national-politics-on-twitter-small-share-of-u-s-adults-produce-majority-of-tweets/
+3. https://knightfoundation.org/articles/polarization-in-the-twittersphere-what-86-million-tweets-reveal-about-the-political-makeup-of-american-twitter-users-and-how-they-engage-with-news/
 
 ***
 
