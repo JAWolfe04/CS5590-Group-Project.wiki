@@ -447,21 +447,18 @@ The graph and model will be created in the final paper.
         <th>Email</th>
         <th>Github ID</th>
         <th>Class ID</th>
-        <th>Contribution</th>
     </tr>
     <tr>
         <td>Attaluri, Lalith Chandra</td>
         <td>la4kf@mail.umkc.edu</td>
         <td>LalithChandraAttaluri</td>
         <td>4</td>
-        <td></td>
     </tr>
     <tr>
         <td>Karumanchi, Pranitha Saroj</td>
         <td>pkt59@mail.umkc.edu</td>
         <td>pranithakarumanchi99</td>
         <td>7</td>
-        <td></td>
     </tr>
 </table>
 
@@ -582,4 +579,7 @@ To train our ML sentiment model we followed the below procedure
 * Predicting the score by training the model with real time tweets
 * Comparing the accuracy and differences between UDF and Custom model.
 * Remaining work percentage (15%)
-
+## References:
+* https://spark.apache.org/docs/latest/streaming-programming-guide.html
+* https://towardsdatascience.com/almost-real-time-twitter-sentiment-analysis-with-tweep-vader-f88ed5b93b1c
+* https://developer.twitter.com/en/docs/tweets/data-dictionary/overview/intro-to-tweet-json
