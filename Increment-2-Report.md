@@ -40,11 +40,10 @@ With the work in Phase 2, some extra analyses are performed in SparkSQL and visu
 ![Flow Diagram](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/flowDiagram.jpg)
 
 ## Dataset
-* Detailed description of Dataset
-
-The data set used in this project is collected on between 2.30-6.51 UTC on March 13 and March 14. The data set contains almost 200.000 tweets.  
+The dataset used is not shared here as it would be a violation of the terms of service. The data set used in this project is collected on between 2.30-6.51 UTC on March 14. The data set contains 199,924 tweets. The data was collected with one tweet in json format per line. There are numerous keys in the tweet but we are only interest in the time the tweet was created(created_at), the full text of the tweet(full_text), the time the user created their Twitter account(user.created_at), the amount of times the tweet has been retweeted(retweet_count), the amount of followers the user has(user.follower_count), the amount of friends the user has(user.friend_count), the amount of groups the user is subscribed(user.listed_count) and the tweet identifier(id).
   
-* Detail design of Features with diagram
+![Detail design of Features with diagram]()
+
 ## Analysis of data
 As we all know, Hadoop and the MapReduce frameworks have been around for a long time now in big data analytics. But these frameworks require a lot of read-write operations on a hard disk which makes it very expensive in terms of time and speed. 
 
@@ -92,7 +91,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/country.png)
 
 #### 2. Tweets Distribution in USA 
-
+This shows where the tweets most often originate in the collected data. The primary source of tweets is California and the second most common is unspecified states. It is worth noting that geographical data only represents 1% of all tweets.
 
     tweets_from_USA = spark.sql("SELECT user.location, COUNT(*) AS count FROM table WHERE user.location LIKE '%USA%' GROUP BY user.location ORDER BY count DESC")
     labels = tweets_from_USA.toPandas()["location"].values.tolist()[:10]
@@ -108,7 +107,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/Tweets_Distribution_in_USA.png)
 
 #### 3. Top 10 Tweeters 
-
+The top tweeters are accounts that have tweets that occur most often in the data set. This clearly shows a few account are tweeting much more often and tweet frequently enough for us to believe they are Twitter bots. Sometimes the user name can reveal more about these accounts and some are clearly marked as bots.
     tweets_dist_person = spark.sql(Select  user.id_str, COUNT(user.id_str) AS count from table WHERE user.id_str is not null GROUP BY user.id_str ORDER BY count DESC")
     x = tweets_dist_person.toPandas()["id_str"].values.tolist()[:10]
     y = tweets_dist_person.toPandas()["count"].values.tolist()[:10]
@@ -123,7 +122,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_tweets_most.png)
 
 ####  4. Top 10 People Who Have Most Friends
-
+Friends on Twitter follow each other and generally have more involvement to become friends than a follower.
     friendsCountDF = spark.sql("select user.screen_name, user.friends_count  AS friendsCount from table where (user.id_str, created_at) in (select user.id_str, max(created_at) as created_at from table group by user.id_str ) ORDER BY friendsCount DESC")
     x = friendsCountDF.toPandas()["screen_name"].values.tolist()[:10]
     y = friendsCountDF.toPandas()["friendsCount"].values.tolist()[:10]
@@ -139,7 +138,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_with_most_friends.png)
 
 #### 5. Hashtags Distribution
-
+Since we collected data around the #Coronavirus, we decided to separate hashtags by case as well to see if there is any interesting patterns.
     hashtagsDF = spark.sql("SELECT hashtags, COUNT(*) AS count FROM (SELECT explode(entities.hashtags.text) AS hashtags FROM table) WHERE hashtags IS NOT NULL GROUP BY hashtags ORDER BY count DESC")
 
     labels = hashtagsDF.toPandas()["hashtags"].values.tolist()[:10]
@@ -153,7 +152,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/hashtags_distribution.png)
 
 #### 6. Tweet Distribution according to time-Time series
-
+This revealed that people tweeted frequently, nearly 1000 tweets per minute about the coronavirus. It is also worth noting that at this point the Dow-Jones stock had dropped nearly 10,000 points, which might have caused more tweets.
     tweet_distributionDF1 = spark.sql("SELECT SUBSTRING(created_at,12,5) as time_in_hour, COUNT(*) AS count FROM table GROUP BY time_in_hour ORDER BY time_in_hour ")
     from pyspark.sql import functions as F
     tweet_distributionDF = tweet_distributionDF1.filter(F.col("count") > 2)
@@ -174,7 +173,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/tweets_distributionPerMinute.png)
 
 #### 7. Top 10 Devices Used in the Tweets
-
+This shows that people clearly tweet from their phones and not much from other means.
     df = spark.sql("SELECT source, COUNT(*) AS  total_count FROM table WHERE source IS NOT NULL GROUP BY source ORDER BY total_count DESC")
     first = df.toPandas()["source"].str.index(">") + 1
     last = df.toPandas()["source"].str.index("</a>")
@@ -196,6 +195,7 @@ The countries which Tweets are coming from is important because, it shows the co
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/devices.png)
 
 #### 8. Tweets by Verified & Unverified Users
+Verified users are accounts that have applied for verification and Twitter has deemed worthy to verify. Generally this status is reserved for celebrities, politicians and organizations.
     verified_usersDF = spark.sql("SELECT user.verified, COUNT(*) AS count FROM table  GROUP BY user.verified ORDER BY user.verified ASC")
 
     labels = verified_usersDF.toPandas()["verified"].values.tolist()[:2]
