@@ -264,8 +264,6 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
 ### Data Pre-processing
 [Map Reduce Code](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterWordCount/src/twitter/wordcount/App.java)  
 [Spark Political Data Code](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterPolitical/political/src/main/java/twitter/political/App.java)  
-[Word Count Result](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterWordCount.txt)  
-[Political Dataset](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/PoliticalData.json)  
 
 The first step in generating a data set to use for the development of a model was to develop a list of political terms to determine if a tweet is political. To develop this list, we use Map-Reduce to make a word count and order it by the count so that the most frequent words appear on top.  
 The first part of this program was a traditional Map-Reduce applied to each tweet's full text converted to lower-case and with special characters removed:
@@ -365,7 +363,20 @@ data = data.select("id","political", "tweets_per_day", "retweet_count", "user.fo
 data.coalesce(1).write().option("header", "true")
     .json("C:\\Users\\Jonathan\\Desktop\\Shared Folder\\Political.json");
 ```
-
+The resulting word count from the Map Reduce was used to select political words and generate a data set with select data:  
+[Word Count Result](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/TwitterWordCount.txt)  
+[Political Dataset](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/PoliticalData.json)  
+The following list consists of the selected political terms to determine if the tweet is political:
+```
+"trump", "@realdonaldtrump", "president", "government", "administration", 
+"obama", "@teamtrump", "biden", "govt", "@realdonaldtrump’s", "voted", "donald", "media", 
+"@teampelosi", "journalists", "vote", "@speakerpelosi", "democrats", "senate", "federal",
+"bipartisan", "republicans", "campaign", "maddow", "trumps", "legislation", "pres", "pelosi",
+"democrat", "representatives", "governments", "maralago", "trump’s", "dems", "economy", "@vp",
+"@reuters", "foreign", "parliamentary", "@whitehouse", "sen", "fauci", "fox", "@billdeblasio",
+"@gavinnewsom", "conspiracy", "boomer", "department"
+```
+  
 The resulting dataset creates rows like the following:  
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/dataset_schema.png)
 
