@@ -41,8 +41,6 @@ With the work in Phase 2, some extra analyses are performed in SparkSQL and visu
 
 ## Dataset
 The dataset used is not shared here as it would be a violation of the terms of service. The data set used in this project is collected on between 2.30-6.51 UTC on March 14. The data set contains 199,924 tweets. The data was collected with one tweet in json format per line. There are numerous keys in the tweet but we are only interest in the time the tweet was created(created_at), the full text of the tweet(full_text), the time the user created their Twitter account(user.created_at), the amount of times the tweet has been retweeted(retweet_count), the amount of followers the user has(user.follower_count), the amount of friends the user has(user.friend_count), the amount of groups the user is subscribed(user.listed_count) and the tweet identifier(id).
-  
-![Detail design of Features with diagram]()
 
 ## Analysis of data
 As we all know, Hadoop and the MapReduce frameworks have been around for a long time now in big data analytics. But these frameworks require a lot of read-write operations on a hard disk which makes it very expensive in terms of time and speed. 
@@ -426,15 +424,21 @@ The graph and model will be created in the final paper.
 
 ### Work to be completed 
 
-•	   Description
+* Description
+    * Spark ML implement on the political data to develop model
 
-•	   Responsibility (Task, Person)
+* Responsibility (Task, Person)
+    * Spark ML implement on the political data to develop model (Mameet, Jonathan)
 
-•	   Issues/Concerns
+* Issues/Concerns
+    * System size is restricted due to our laptops
+    * Features do not map well in model generation
 
-# References/Bibliography
+# References
 
 https://www.analyticsvidhya.com/blog/2020/02/hands-on-tutorial-spark-sql-analyze-data/
+https://www.people-press.org/2019/10/23/national-politics-on-twitter-small-share-of-u-s-adults-produce-majority-of-tweets/
+https://knightfoundation.org/articles/polarization-in-the-twittersphere-what-86-million-tweets-reveal-about-the-political-makeup-of-american-twitter-users-and-how-they-engage-with-news/
 
 ***
 
