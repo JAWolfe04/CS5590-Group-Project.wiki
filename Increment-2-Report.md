@@ -141,5 +141,5 @@ To train our ML sentiment model we followed the below procedure
 ### Work to be completed:
 * Predicting the score by training the model with real time tweets
 * Comparing the accuracy and differences between UDF and Custom model.
-* ****Remaining work percentage (15%)
+* Remaining work percentage (15%)
 
