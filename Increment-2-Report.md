@@ -15,7 +15,7 @@ With the work in Phase 2, some extra analysis are performed in SparkSQL and visu
 # Model
  The flow of the model starts with creation of Twitter Developer account to stream the Twitter data. The Twitter data is collected with the Twitter4j library by filtering "English" language to have a unique language in the data. This approach saves valuable time in cleaning the data. Then the data is stored in HDFS file system for further analysis. A set of Map-Reduce algorithm is implemented in order to get the preliminary insight of the data which will be used in the modelling part of the flow.
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/flowDiagram.jpg)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/flowDiagram.jpg)
 
 # Dataset
 o	Detailed description of Dataset
@@ -40,7 +40,7 @@ Here are some of the Spark SQL features:
 
 We used the following queries in SparkSQL in order to better understand the data that will eventually help us in building the model. We used some other cutting edges tools such as pandas, matplotlib in addition to Apache Spark.
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/analysis.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/analysis.png)
 
 
     spark = SparkSession.builder.appName("Twitter PySpark Application").master("local[*]").getOrCreate()
@@ -67,7 +67,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.ylabel("Countries")
     plt.xlabel("Number of Tweets")
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/country.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/country.png)
 
 ### 2. Tweets Distribution in USA 
 
@@ -83,7 +83,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.title("Tweets Distribution in USA")
 
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/Tweets_Distribution_in_USA.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/Tweets_Distribution_in_USA.png)
 
 ### 3. Top 10 Tweeters 
 
@@ -98,7 +98,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.ylabel("User id")
     plt.xlabel("Number of Tweets")
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/people_tweets_most.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_tweets_most.png)
 
 ###  4. Top 10 People Who Have Most Friends
 
@@ -114,7 +114,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.ylabel("Screen Name")
     plt.xlabel("Number of Friends")
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/people_with_most_friends.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/people_with_most_friends.png)
 
 ### 5. Hashtags Distribution
 
@@ -128,7 +128,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.title("Hashtags Distribution")
 
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/hashtags_distribution.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/hashtags_distribution.png)
 
 ### 6. Tweet Distribution according to time-Time series
 
@@ -149,7 +149,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.xlabel("Hours (UTC)")
     plt.ylabel("Number of Tweets")
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/tweets_distributionPerMinute.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/tweets_distributionPerMinute.png)
 
 ### 7. Top 10 Devices Used in the Tweets
 
@@ -171,7 +171,7 @@ The countries which Tweets are coming from is important because, it shows the co
     plt.xlabel("Number of Devices")
     plt.title("Top Devices Used in the Tweets")
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/devices.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/devices.png)
 
 ### 8. Tweets by Verified & Unverified Users
     verified_usersDF = spark.sql("SELECT user.verified, COUNT(*) AS count FROM table  GROUP BY user.verified ORDER BY user.verified ASC")
@@ -184,7 +184,7 @@ The countries which Tweets are coming from is important because, it shows the co
     ax1.axis('equal')  # Equal aspect ratio ensures that pie is drawn as a circle.
     plt.title("Tweets by Verified & Unverified Users")
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/verified_users.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/verified_users.png)
 
 
 ### Sentiment Analysis
@@ -223,14 +223,14 @@ The AFINN lexicon is perhaps one of the simplest and most popular lexicons that 
     plt.title("Sentiment Analysis")
     plt.savefig(plots_folder + filename + ".png", dpi=1200)
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/SentimentAnalysis.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/SentimentAnalysis.png)
 
 
 o	Data Pre-processing through integration of lectures (at least 4) from module 1 and 2
 
 
 
-![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-2/Documentation/dataset_schema.png)
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/dataset_schema.png)
 
 
 
