@@ -24,9 +24,9 @@
 ## Motivation
 Twitter makes public Tweets and replies available to developers, and allow developers to post Tweets via API. Developers can access Tweets by searching for specific keywords, or requesting a sample of Tweets from specific accounts. These endpoints can easily be used by people to identify, understand and counter misinformation around public health initiatives.
 
-We collected tweets on the topic “coronavirus” and saved them to files to perform further analysis with Map-Reduce and Spark Framework.
+We collected tweets on the topic “coronavirus” and saved them to files to perform further analysis with Map-Reduce, Hive and Spark Framework.
 
-The data we collected for the "coronovirus" pandemice is huge, so processing it in traditional manner does not seem to be possible. Thus we decided to use perform our analysis Hadoop Distributed File System to help us better understand the problem.
+The data we collected for the "coronovirus" pandemice is huge, so processing it in traditional manner does not seem to be possible. Thus we decided to perform our analysis in Hadoop Distributed File System to help us better understand the problem.
 
 ## Introduction
 
@@ -50,6 +50,78 @@ With the work in Phase 2, some extra analyses are performed in SparkSQL and visu
 The dataset used is not shared here as it would be a violation of the terms of service. The data set used in this project is collected on between 2.30-6.51 UTC on March 14. The data set contains 199,924 tweets. The data was collected with one tweet in json format per line. There are numerous keys in the tweet but we are only interest in the time the tweet was created(created_at), the full text of the tweet(full_text), the time the user created their Twitter account(user.created_at), the amount of times the tweet has been retweeted(retweet_count), the amount of followers the user has(user.follower_count), the amount of friends the user has(user.friend_count), the amount of groups the user is subscribed(user.listed_count) and the tweet identifier(id).
 
 ## Analysis of data
+### a. Preliminary Data Analysis with Map-Reduce
+
+One of the questions we had in our mind to find out the people tweeting more than others. In order to figure out the people who are using tweeter, we decided to build a framework which can enable us to work with huge data set. Thus, we employed a java-based Map Reduce framework to perform the analysis required for finding the trends in Tweeters.
+
+As we all know, a tweet object has the user object which contains information about the owner of the tweet. We decided to create a design which will help us find out the number of tweets by user within a time interval. For doing it, we used java-json library in the framework in addition to default cloudera hadoop distributed filesystem.
+
+**Algorithm**
+
+So, in order to find the top trends in tweeters in a given snapshot, we would need to:
+1. Process all tweets and parse out tokens with "user.id_str"
+2. Count all the 'user.id_str's.
+3. Find out top n 'user.id_str's by sorting them.
+
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/VirtualBox_cloudera-quickstart-vm-5.13.0-0-virtualbox_13_04_2020_16_09_53.png)
+
+[Please click on the link to reach to the source code.](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/SourceCode/MapReduce/TrendsTweeter.java)
+
+## Implementation
+
+In order to perform this analysis we created 2 separate Map-Reduce jobs; first one covering from step-1 and step-2, and the second one covering  step-3 and step-4.
+
+**Step 1: Mapper**
+
+After distributing the data to the clusters, each tweet is tokenized and then de-serialized into tweet objects. Finally, the "user.id_str" which is the owner of the tweet is mapped into key-value pairs..
+
+**Step2: Reducer**
+
+1. At this step, reducer reduces same user.id_str and sum-up the total to get the aggregate results.
+
+2. Reducer  determines the total number of tweets by each user.id. It creates an output which is sorted by key values (user.id_str) as in the mapping phase the shuffle and sort step sorts them alphabetically on the basis of keys.
+
+
+To get the desired output of sorting the result on the basis of number of occurrences of each user.id, each key-value pair has to be to be sorted on the basis of values. So we decided to pass this output to second Map-Reduce job which swaps the key and the value and then performs sorting.
+
+**Step 3: Mapper 2**
+
+In the second mapper phase, we tokenize the input and then jsut swapped them [put 2nd token (the number) as key and 1st token (user.id) as value.] While mapping it shuffles and sorts on the basis of keys.
+
+**Step 4: Reducer 2**
+
+Since the sorting of the keys by default is in ascending order, and we used a Comparator in mapper to get the desired listings. Reducer-2 swaps back the desired result again, namely user.id and occurrences.
+
+## Preliminary Results and Test
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/VirtualBox_cloudera-quickstart-vm-5.13.0-0-virtualbox_13_04_2020_16_20_26.png)
+
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/VirtualBox_cloudera-quickstart-vm-5.13.0-0-virtualbox_13_04_2020_16_05_51.png)
+
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/VirtualBox_cloudera-quickstart-vm-5.13.0-0-virtualbox_13_04_2020_16_13_17.png)
+
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/VirtualBox_cloudera-quickstart-vm-5.13.0-0-virtualbox_13_04_2020_16_16_56.png)
+
+### Test
+
+In order to check the result, we created another java application. We realized that our Map-reduce job gives the correct results. 
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/TestTrendsTweeter.png)
+
+[Please click on the link to reach to the code](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/SourceCode/MapReduce/TestTrendsTweeter.java)
+
+![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/CrossValidation.png)
+
+
+We also contribute to data cleaning and preparation for the analysis in Hive by preparing scripts to load data in Hive. This part of the work is given in details in Part B of the project.
+
+
+### b. Detailed Data Analysis with Spark
+
 As we all know, Hadoop and the MapReduce frameworks have been around for a long time now in big data analytics. But these frameworks require a lot of read-write operations on a hard disk which makes it very expensive in terms of time and speed. 
 
 Apache Spark is the most effective data processing framework in enterprises today. It’s true that the cost of Spark is high as it requires a lot of RAM for in-memory computation but it’s still a hot favorite among Data Scientists and Big Data Engineers.
@@ -398,13 +470,21 @@ The graph and model will be created in the final paper.
 
 3. Documentation - Mehmet (50 %) Jonathan (50 %)
 
+**Preliminary Data Analysis**
+1. Design        - Jonathan ( 50 %) Mehmet (50 %)
+
+2. Preliminary Data Analysis with Map-Reduce -  Mehmet (100%)
+
+3. Data cleaning and preparation for Hive - Jonathan (100 %)
+
+4. Documentation      -  Mehmet (50%) Jonathan (50%)
+
 **Data Cleaning**
 1. Data Cleaning code - Jonathan ( 70 %) Mehmet (30 %)
 
 2. Data Merging       -  Mehmet (100%)
 
 3. Documentation      -  Mehmet (50%) Jonathan (50%)
-
 **Sentiment Analysis**
 1. Algorithm Analysis & Design - Mehmet (100 %)
 
