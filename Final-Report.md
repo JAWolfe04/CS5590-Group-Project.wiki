@@ -461,7 +461,7 @@ The resulting dataset creates rows like the following:
 ### Graph model with explanation
 The graph and model will be created in the final paper.
 
-## Project Management
+## Project Management Implementation Status Report
 ### Responsibility (Task, Person)
 **Data collection**  
 1. Analysing Streaming API and Twitter Developer Access - Jonathan (100 %)
@@ -475,7 +475,7 @@ The graph and model will be created in the final paper.
 
 2. Preliminary Data Analysis with Map-Reduce -  Mehmet (100%)
 
-3. Data cleaning and preparation for Hive - Jonathan (100 %)
+3. Data cleaning and preparation for Sentiment Analysis of Tweets in Hive - Jonathan (100 %)
 
 4. Documentation      -  Mehmet (50%) Jonathan (50%)
 
@@ -485,9 +485,9 @@ The graph and model will be created in the final paper.
 2. Data Merging       -  Mehmet (100%)
 
 3. Documentation      -  Mehmet (50%) Jonathan (50%)
+
 **Sentiment Analysis**
 1. Algorithm Analysis & Design - Mehmet (100 %)
-
 2. Coding - Mehmet (100 %)
 3. Visualization - Mehmet (100 %)
 4. Documentation - Mehmet (100 %)
