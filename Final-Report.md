@@ -117,7 +117,7 @@ In order to check the result, we created another java application. We realized t
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Project-Increment-1/Documentation/MapReduce/CrossValidation.png)
 
 
-We also contribute to data cleaning and preparation for the analysis in Hive by preparing scripts to load data in Hive. This part of the work is given in details in Part B of the project.
+We also contributed to data cleaning and preparation for the **Sentiment Analysis of Tweets in Hive** by preparing scripts to load data in Hive. This part of the work is given in details in Part B of the project.
 
 
 ### b. Detailed Data Analysis with Spark
