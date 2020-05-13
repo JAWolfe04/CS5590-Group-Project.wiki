@@ -481,11 +481,11 @@ Dataset<Row>[] splits = labeledData.randomSplit(new double[] {0.7, 0.3});
 Dataset<Row> trainingData = splits[0];
 Dataset<Row> testData = splits[1];
 ```
-Then a linear regression model was made:  
+Then a logistic regression model was made:  
 ```java
 LogisticRegressionModel lrModel = new LogisticRegression().fit(trainingData);
     	
-Dataset<Row> logPredictions = lrModel.transform(testData);
+evaluateModel("Logistic Regression", lrModel.transform(testData));
 ```
 Then a decision tree was generated:  
 ```java
@@ -494,7 +494,7 @@ Then a decision tree was generated:
         .setFeaturesCol("features")
         .fit(trainingData);       
 
-Dataset<Row> dtPredictions = dtModel.transform(testData); 
+evaluateModel("Decision Tree", dtModel.transform(testData));
 ```
 Next was a random forest:
 ```java
@@ -503,13 +503,13 @@ RandomForestClassificationModel rfModel = new RandomForestClassifier()
         .setFeaturesCol("features")
         .fit(trainingData);
         
-Dataset<Row> rfPredictions = rfModel.transform(testData);
+evaluateModel("Random Forest", rfModel.transform(testData));
 ```
 Then a Naive Bayes:
 ```java
 NaiveBayesModel nbModel = new NaiveBayes().fit(trainingData);
         
-Dataset<Row> nbPredictions = nbModel.transform(testData);
+evaluateModel("Naive Bayes", nbModel.transform(testData));
 ```
 Finally, a Gradient-Boosted Tree:
 ```java
@@ -518,33 +518,48 @@ GBTClassificationModel gbtModel = new GBTClassifier()
         .setFeaturesCol("features")
         .fit(trainingData);
         
-Dataset<Row> gbtPredictions = gbtModel.transform(testData);
+evaluateModel("Gradient-Boosted Tree", gbtModel.transform(testData));
 ```
-Then the area under receiver operating characteristic curve was used with a binary classifier to evaluate the models and determine the best model:
+Then the area under receiver operating characteristic curve, confusion matrix, accuracy, precision, sensitivity, specificity, and F1 score were used to evaluate the models and determine the best model:
 ```java
-BinaryClassificationEvaluator AUCEvaluator = new BinaryClassificationEvaluator()
-    .setLabelCol("label")
-    .setRawPredictionCol("prediction")
-    .setMetricName("areaUnderROC");
-
-System.out.println("Logistic Regression Model:");
-System.out.println("AUC = " + AUCEvaluator.evaluate(logPredictions));
-      
-System.out.println("\nDecision Tree Model:");
-System.out.println("AUC = " + AUCEvaluator.evaluate(dtPredictions));
-        
-System.out.println("\nRandom Forest Model:");
-System.out.println("AUC = " + AUCEvaluator.evaluate(rfPredictions));
-        
-System.out.println("\nNaive Bayes Model:");
-System.out.println("AUC = " + AUCEvaluator.evaluate(nbPredictions));
-        
-System.out.println("\nGradient-Boosted Tree Model:");
-System.out.println("AUC = " + AUCEvaluator.evaluate(gbtPredictions));
+private static void evaluateModel(String name, Dataset<Row> predication) {
+    BinaryClassificationEvaluator AUCEvaluator = new BinaryClassificationEvaluator()
+       		  .setLabelCol("label")
+       		  .setRawPredictionCol("prediction")
+      		  .setMetricName("areaUnderROC");
+    	
+    long total = predication.count();
+    long TP = predication.filter("label = 1 AND prediction = 1").count();
+    long FN = predication.filter("label = 1 AND prediction = 0").count();
+    long FP = predication.filter("label = 0 AND prediction = 1").count();
+    long TN = total - TP - FN - FP;
+    double accuracy = (double)(TP + TN) / total;
+    double precision = TP / (double)(TP + FP);
+    double sensitivity = TP / (double)(TP + FN);
+    double specificity = TN / (double)(TN + FP);
+    double f1 = 2 * ((precision * sensitivity) / (precision + sensitivity));
+    	
+    System.out.println("\n" + name + " Model:");
+    	
+    System.out.println("\nConfusion Matrix:");
+    System.out.println("TP = " + TP + "\tFP = " + FP);
+    System.out.println("FN = " + FN + "\tTN = " + TN);
+    	
+    System.out.println("\nAccuracy = " + accuracy);
+    System.out.println("Precision = " + precision);
+    System.out.println("Sensitivity = " + sensitivity);
+    System.out.println("Specificity = " + specificity);
+    System.out.println("F1 Score = " + f1);
+    System.out.println("AUC = " + AUCEvaluator.evaluate(predication));
+}
 ```
 
-The results indicate that the Gradient-Boosted Tree model is the best model to use:
-![AUC Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/AUCs.png)
+The results indicate that the Gradient-Boosted Tree model is the best model to use:  
+![Logistic Regression Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/LogisticRegressionStats.png)
+![Naive Bayes Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/NaiveBayesStats.png)
+![Decision Tree Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/DecisionTreeStats.png)  
+![Random Forest Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/RandomForestStats.png)
+![Gradient Boosted Tree Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/GradientBoostedStats.png)
 
 ## Project Management Implementation Status Report
 ### Responsibility (Task, Person)
