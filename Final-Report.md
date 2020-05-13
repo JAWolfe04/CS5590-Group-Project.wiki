@@ -458,8 +458,93 @@ The following list consists of the selected political terms to determine if the 
 The resulting dataset creates rows like the following:  
 ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201a/Documentation/dataset_schema.png)
 
-### Graph model with explanation
-The graph and model will be created in the final paper.
+### Generate model with model evaluation
+The input into the MLlib in Spark was the data set from the prior step, Political.json. The first step was to import the data and remove rows will null tweets_per_day:
+```java
+Dataset<Row> data = spark.read().json("C:\\Users\\Jonathan\\Desktop\\UMKC\\CS 5590"
+    + "\\CS5590-Group-Project\\Increment 2\\Project 1a\\SourceCode\\PoliticalData.json");
+    	
+data = data.filter("tweets_per_day is not null");
+```
+Then the features were selected and the label column was designated, then split into training and testing sets:
+```java
+VectorAssembler assembler = new VectorAssembler()
+    .setInputCols(new String[]{"tweets_per_day", "retweet_count", "followers_count", "friends_count", "listed_count"})
+    .setOutputCol("features");
+    	
+Dataset<Row> featurized = assembler.transform(data);
+    	
+StringIndexer labelIndexer = new StringIndexer().setInputCol("political").setOutputCol("label");
+Dataset<Row> labeledData = labelIndexer.fit(featurized).transform(featurized);
+
+Dataset<Row>[] splits = labeledData.randomSplit(new double[] {0.7, 0.3});
+Dataset<Row> trainingData = splits[0];
+Dataset<Row> testData = splits[1];
+```
+Then a linear regression model was made:  
+```java
+LogisticRegressionModel lrModel = new LogisticRegression().fit(trainingData);
+    	
+Dataset<Row> logPredictions = lrModel.transform(testData);
+```
+Then a decision tree was generated:  
+```java
+ DecisionTreeClassificationModel dtModel = new DecisionTreeClassifier()
+        .setLabelCol("label")
+        .setFeaturesCol("features")
+        .fit(trainingData);       
+
+Dataset<Row> dtPredictions = dtModel.transform(testData); 
+```
+Next was a random forest:
+```java
+RandomForestClassificationModel rfModel = new RandomForestClassifier()
+        .setLabelCol("label")
+        .setFeaturesCol("features")
+        .fit(trainingData);
+        
+Dataset<Row> rfPredictions = rfModel.transform(testData);
+```
+Then a Naive Bayes:
+```java
+NaiveBayesModel nbModel = new NaiveBayes().fit(trainingData);
+        
+Dataset<Row> nbPredictions = nbModel.transform(testData);
+```
+Finally, a Gradient-Boosted Tree:
+```java
+GBTClassificationModel gbtModel = new GBTClassifier()
+        .setLabelCol("label")
+        .setFeaturesCol("features")
+        .fit(trainingData);
+        
+Dataset<Row> gbtPredictions = gbtModel.transform(testData);
+```
+Then the area under receiver operating characteristic curve was used with a binary classifier to evaluate the models and determine the best model:
+```java
+BinaryClassificationEvaluator AUCEvaluator = new BinaryClassificationEvaluator()
+    .setLabelCol("label")
+    .setRawPredictionCol("prediction")
+    .setMetricName("areaUnderROC");
+
+System.out.println("Logistic Regression Model:");
+System.out.println("AUC = " + AUCEvaluator.evaluate(logPredictions));
+      
+System.out.println("\nDecision Tree Model:");
+System.out.println("AUC = " + AUCEvaluator.evaluate(dtPredictions));
+        
+System.out.println("\nRandom Forest Model:");
+System.out.println("AUC = " + AUCEvaluator.evaluate(rfPredictions));
+        
+System.out.println("\nNaive Bayes Model:");
+System.out.println("AUC = " + AUCEvaluator.evaluate(nbPredictions));
+        
+System.out.println("\nGradient-Boosted Tree Model:");
+System.out.println("AUC = " + AUCEvaluator.evaluate(gbtPredictions));
+```
+
+The results indicate that the Gradient-Boosted Tree model is the best model to use:
+![]()
 
 ## Project Management Implementation Status Report
 ### Responsibility (Task, Person)
@@ -507,19 +592,18 @@ The graph and model will be created in the final paper.
 
 4. Documentation - Jonathan (100 %)
 
-### Work to be completed 
+**Spark ML Implementation**
+1. Design - Mehmet (50%) Jonathan (50%)
 
-* Description
-    * Spark ML implementation on the political data to develop model(10-15% work left of the project)
+2. Coding - Mehmet (50%) Jonathan (50%)
 
-* Responsibility (Task, Person)
-    * Spark ML implementation on the political data to develop model (Mehmet, Jonathan)
+3. Documentation - Mehmet (50%) Jonathan (50%)
 
-* Issues/Concerns
-    * System size is restricted due to our laptops
-    * Features do not map well in model generation
+## Limitations
+* System size is restricted due to our laptops
+* Features did not map well in model generation
 
-# References
+## References
 
 1. https://www.analyticsvidhya.com/blog/2020/02/hands-on-tutorial-spark-sql-analyze-data/
 2. https://www.people-press.org/2019/10/23/national-politics-on-twitter-small-share-of-u-s-adults-produce-majority-of-tweets/
