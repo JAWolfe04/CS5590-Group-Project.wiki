@@ -610,5 +610,3 @@ The results indicate that the Gradient-Boosted Tree model is the best model to u
 3. https://knightfoundation.org/articles/polarization-in-the-twittersphere-what-86-million-tweets-reveal-about-the-political-makeup-of-american-twitter-users-and-how-they-engage-with-news/
 
 ***
-
-# Part B:
