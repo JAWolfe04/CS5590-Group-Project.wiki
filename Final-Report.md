@@ -610,3 +610,170 @@ The results indicate that the Gradient-Boosted Tree model is the best model to u
 3. https://knightfoundation.org/articles/polarization-in-the-twittersphere-what-86-million-tweets-reveal-about-the-political-makeup-of-american-twitter-users-and-how-they-engage-with-news/
 
 ***
+# Part B: CONTEXT BASED SENTIMENT ANALYSIS
+<table>
+    <tr>
+        <th>Student</th>
+        <th>Email</th>
+        <th>Github ID</th>
+        <th>Class ID</th>
+    </tr>
+    <tr>
+        <td>Attaluri, Lalith Chandra</td>
+        <td>la4kf@mail.umkc.edu</td>
+        <td>LalithChandraAttaluri</td>
+        <td>4</td>
+    </tr>
+    <tr>
+        <td>Karumanchi, Pranitha Saroj</td>
+        <td>pkt59@mail.umkc.edu</td>
+        <td>pranithakarumanchi99</td>
+        <td>7</td>
+    </tr>
+</table>
+
+## Goals and Objectives:
+### Motivation:
+In the data-driven competitive environment, in different sectors, such as Telecomsector, Bankingsector, Financial & Health service sectors, data handling had became vital in decision taking process. The key factors will be to handle the humongous amounts of data and get benefits from it. One of the impressive systems, use Apache Spark, which can manage big data on real time & perform various analyses.
+### Objectives:
+The main idea of our project is to use Spark Streaming to do ETL process & to implement  machine-learning concepts on that data in real time. Our device source is the Twitter data and we will be using the Streaming Content, which is the real time data processing, and using streaming API we'd be collecting data for a collection of specified keywords in a near real time process. Then we'd do transformations on RDD's streaming set & load data into Hive framework which is similar to ETL method. We will also be executing EDA on the twitter data while capturing data background. Our project will also highlight the Sentiment Analysis where the tweets are populated with real-time sentiments. It also describes the keyword reasons for categorizing a tweet into positive & negative sentiment.
+### Significance:
+For the sentiment analysis, we use an predefined ML (TextBlob) method to predict the sentiment of tweets, & based on this, we will analyze keywords that are critical to sentiment prediction & we will train the new Machine learning model with this analysis for predicting tweet feeling that will improve prediction accuracy.
+### Features:
+The characteristics of the project include collecting real time tweets using twitter streaming APIs, performing ETL (pre processing data, extracting required information & loading data into Hive), & use TextBlob to predict sentiment for every tweet and thereby train new Machine learning model with tweets as input and type of sentiment as output.
+### Description of Dataset:
+We use twitter streaming API to capture tweets on a particular collection of keywords, almost in real time. Each & every tweet is in JSON format, which are pairs with key value. It had different details about tweet such as tweet text, user who tweeted, user information, geographical location where tweet was originated, tweet source such as Android, Iphone etc. Using Spark, we capture real-time data through streaming API The streaming background with a 20-second window and streaming API is able to download 500 kb of data from which we search keywords such as Coronavirus, COVID-19, Pandemic, COVID19, covid19, covid-19, coronavirus, pandemic and extract  nearly 80 kb from that.
+### Design Flow:
+We originally built a account in the Twitter Developer API. Using the Spark Streaming program, we downloaded the tweets from provided API tokens & credentials. Our project have a sort of client & server model where we collected tweets through our application's Tweepy PY library that served as server level. Now we used the program Spark Streaming to submit the request and, the application will receive the server tweets on a window based model upon completion.
+
+If customer receives tweets on window based setup, then two operations will be performed. First, we'd show feeling on fly for any tweet that streamed on the stream info. Second, after carrying out the series of transformations on the streaming tweets, we will be storing tweets into the HIVE system. Having saved the data in HIVE, by training on stored tweets we would be building a classification model. If model was trained then we'd run model on tweets in real time & predict the feeling.
+
+The next level of the project is to compare scores on model and direct sentiment scores on tweets. This also describes the keyword reasons for categorizing a tweet into either positive or negative sentiment.
+
+## Step by Step Implementation of the design:
+### Data Extraction:
+We had created twitter developer account for downloading twitter info, and have used tweepy python library & spark streaming background to download tweets. Every tweet is a raw json sample, which also had complex json format, we pre processed data & converted complex json to simple text format that can be managed and sent by socket to the client side system.
+We transformed them from the client side into a table structure where we could write hive queries for some research. Results of the study are briefly clarified in the preliminary report.
+
+### Server Client Implementation:
+We adopted the client-serve approach to accessing the streaming twitter tweets. On the server, we used tweepy library to connect to the twitter streaming API with the appropriate credentials that we got from the twitter developer account. To pass data from server to client we used socket link. In browser, the data we received from streaming twitter.
+
+The API is in the JSON format, which we have pre-processed on the server side, & sends simple text data to client side with appropriate fields. The tweepy will start to stream twitter data and put the data in socket.
+
+On the client side we used the spark streaming context to collect the data from socket, configuring spark streaming context with a window of 20 units time and a sliding interval of 20 seconds which means that the next 20 windows of data will be read by the spark reader for every 20 seconds.
+
+
+### Data Pre-processing:
+If the client observes the data, we apply map and lower it to turn the data into table form and store it in a hive database. It's easier to write the Spark SQL queries from the hive, and to do some data analysis.
+
+## Data Visualization:
+* Most Widely used URL’s: The below figure shows the distinct URL’s present in the time frame
+ 
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Visualization_URL.PNG)
+
+* Top 10 hashtags: The below figure shows the top 10 hashtags used in the particular timeframe
+ 
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Visualization_top10_hashtags.PNG)
+
+* Positive vs Negative tweets: As the tweets we have collected are based on Covid-19 pandemic negative tweets are higher than positive tweets.
+ 
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Visualization_Positive_vs_negative.PNG)
+
+* Tweets from different sources:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Visualization_Sources.PNG) 
+
+* Tweets from different locations: 
+
+ ![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Visualization_Location.PNG)
+
+### Saving and loading the streamed data:
+Using the Spark Streaming Background, we gather tweets for every 20 seconds and save them to the local folder with following options:- coalesce=1, which stores data in single file; headers are true, store file with headers. After we have collected the enough tweets to train the model, we merge all csv files through Globalize and load merged file to the Spark SQL sense, and create external hive tables. We've gathered about 50k tweets. We used TextBlob on the data for predicting feelings for each tweet and with the data we are training the ML model for predicting feelings about the meaning of sports. Below are the csv files that are saved.
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/Data_csv_files.PNG)
+
+## Model Training:
+To train the ML sentiment model we followed the below procedure
+* Data Processing
+* Initialization of model variables / Data division / Fit and Validation of mode
+### Data Processing:
+* Using the GLOB library we loaded all the files into one single DF.
+* Because tweets are free text, we only tested the percentage of non-alpha tweets that was about 6.9%.
+* We used a feature to clean up the tweets. As we feed the tweets into a model of ML. We need the needless words removed from the tweets. We have implemented the approach using regex.
+* Used the Textblob model in -order to obtain the tweets' polarity scores and allocated a new column in the pandas dataframe
+* Created 2 new columns to obtain the Sentiment score and definition that is described based on the polarity score. If < = 0 we tagged it to the negative feeling and scored it to 0, while if > 0 we tagged it to the positive feeling and scored it to 1
+### Initialization of model variables / Data division / Fit and Validation of mode:
+* We have divided the data into train and test splits using the test train split
+* Initialized the TFIDF vector and performed the fit and transformed the train data in a single step.
+* We have train features and test features separately in various TFIDF variables
+* Logistic Regression, Decision Tree Classification, Random Forest Classification and Gradient initialized
+* Generated a pipeline structure for each model for respective hyperparameters
+* Now we fit the TFIDF train features for each classifier along with the positive and negative sentiment definition
+* Next we predicted the test features of the ML models 
+* All models observed the accuracy.
+* Now we have downloaded the code TFIDF and ML(LR) using the jsonl
+## Sentiment Comparison Model (User Defined Functions):
+3 User Defined Functions have been created to serve the purpose
+* Data Cleaning – Removing junk characters such as smileys, other language characters, etc. that that affect the output of the ML model being trained.
+* TextBlob Prediction – This UDF will take the parameter of tweeting and call the TextBlob feature with the tweet, while the TextBlob will give the tweet a polarity of feel. We defined a threshold of 0 i.e. When polarity is less than 0, the feeling would be 'Negative' then 'Positive.'
+* Model Prediction – We store the trained ML model in a folder using jsonlib after we have trained an ML model. In this UDF we load the model using jsonlib and predict feeling for a tweet and give the feeling back. 
+### Stop Words:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/stop_words.PNG)
+
+### Positive Words:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/positiv_words.PNG)
+
+### Negative words:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/negative_words.PNG)
+
+### Words with more importance:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/important_words.PNG)
+
+### Words with less importance:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Increment%202/Project%201b%20Context%20Based%20Sentiment%20Analysis/Documentation/unnecessary_words.PNG)
+
+## Finally our model is built and we have to make the predictions by using our already built model for the live streaming tweets.
+Here we displayed the table in which first column contains user ID, second column contains the sentiment prediction of our custom build model and the final column contains the sentiment predicted by the user defined model.
+Please find the code snippet below:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1b%20Context%20based%20Sentiment%20Analysis/Documentation/Sentiment_table_custom_predef.PNG)
+
+Please find the output below:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1b%20Context%20based%20Sentiment%20Analysis/Documentation/sentiment_table.PNG)
+
+### Accuracy comparison for Custom and Predefined model:
+Please find the performance report of our custom model and Text Blob model.
+
+### Accuracy for Custom Model:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1b%20Context%20based%20Sentiment%20Analysis/Documentation/Accuracy_Custom%20model.PNG)
+
+### Accuracy for Textblob Model:
+
+![](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1b%20Context%20based%20Sentiment%20Analysis/Documentation/Accuracy_textblob_model.PNG)
+
+## Project Management:
+### Lalith Chandra Attaluri(50%):
+* Server Implementation
+* Data Visualisation: Tweets from different sources, Tweets from different counties
+* Data Pre processing & UDF’s creation
+* Building the model
+* Documentation
+* Prediction comparision of the models on live tweets
+### Pranitha Karumanchi(50%):
+* Client Implementation
+* Data Visualisation: Top 10 hash tags & Top 10 URL’s
+* Training and Testing the model
+* Word Cloud Implementation
+* Accuracy comparision for Custom and pre defined models
+
+## References:
+* https://spark.apache.org/docs/latest/streaming-programming-guide.html
+* https://towardsdatascience.com/almost-real-time-twitter-sentiment-analysis-with-tweep-vader-f88ed5b93b1c
+* https://developer.twitter.com/en/docs/tweets/data-dictionary/overview/intro-to-tweet-json
