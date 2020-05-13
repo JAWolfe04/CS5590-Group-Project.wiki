@@ -544,7 +544,7 @@ System.out.println("AUC = " + AUCEvaluator.evaluate(gbtPredictions));
 ```
 
 The results indicate that the Gradient-Boosted Tree model is the best model to use:
-![]()
+![AUC Results](https://github.com/JAWolfe04/CS5590-Group-Project/blob/master/Final%20Project/1a%20AnalysisTweetsAndPoliticalTweetTraits/Documentation/ModelingWithSpark/AUCs.png)
 
 ## Project Management Implementation Status Report
 ### Responsibility (Task, Person)
